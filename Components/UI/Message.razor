@@ -1,0 +1,30 @@
+﻿<div class="alert @CssClass border border-1 border-dark">
+    <h4>@Title</h4>
+    <div>@DisplayMessage</div>
+</div>
+
+
+@code {
+    /// <summary>
+    /// The message to display in the message box
+    /// </summary>
+    [Parameter, EditorRequired]
+    public string DisplayMessage { get; set; } = "";
+
+    /// <summary>
+    /// The title to display in the message box
+    /// </summary>
+    [Parameter]
+    public string Title { get; set; } = "";
+
+
+    /// <summary>
+    /// The css clas to aplly in the message box. Defauls is altert-sucess Use bootstrap alter colors
+    /// </summary>
+    [Parameter]
+    public string CssClass { get; set; } = "alert-success";
+
+
+
+
+}
