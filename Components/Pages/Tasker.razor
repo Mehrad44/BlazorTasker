@@ -22,7 +22,9 @@
         <div class="vstack">
             @foreach(var lineItem in taskerItems)
             {
-                <TaskerLine Item="lineItem"></TaskerLine>
+                <TaskerLine Item="lineItem"
+                    OnDeleteCallBack="@deleteTask" 
+                    OnCompleteCallBack="@updateTask"></TaskerLine>
             }
         </div>
     </div>
@@ -39,6 +41,16 @@
         taskerItems.Add(ti);
         ti = new();
 
+    }
+
+    private async void deleteTask(TaskerItem item)
+    {
+        taskerItems.Remove(item);
+    }
+
+    private void updateTask(TaskerItem item)
+    {
+        
     }
 
 }
